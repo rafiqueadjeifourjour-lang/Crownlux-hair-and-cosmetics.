@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crowlux™ Hair & Cosmetic Depot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --obsidian: #080808;
+      --obsidian-mid: #101010;
+      --obsidian-light: #181818;
+      --gold: #c9a84c;
+      --gold-light: #e4c76b;
+      --gold-pale: #f5e6b8;
+      --gold-dark: #a07828;
+      --purple: #6b3fa0;
+      --purple-light: #9b6fd0;
+      --white: #faf8f4;
+      --gray: #777;
+      --gray-light: #aaa;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--obsidian);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── ANNOUNCE ── */
+    .announce-bar {
+      background: var(--gold);
+      text-align: center;
+      padding: 0.65rem 1rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--obsidian);
+      text-transform: uppercase;
+    }
+    .announce-bar a { color: var(--obsidian); text-decoration: none; border-bottom: 1px solid rgba(8,8,8,0.3); }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 500;
+      background: rgba(8,8,8,0.97);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(201,168,76,0.14);
+      padding: 0 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+    .nav-menu { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-menu a {
+      font-size: 0.67rem; font-weight: 700;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gray-light); text-decoration: none;
+      transition: color 0.25s; position: relative; padding-bottom: 4px;
+    }
+    .nav-menu a::after {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; width: 0; height: 1px;
+      background: var(--gold); transition: width 0.3s;
+    }
+    .nav-menu a:hover { color: var(--gold); }
+    .nav-menu a:hover::after { width: 100%; }
+
+    .logo-wrap { display: flex; flex-direction: column; align-items: center; text-decoration: none; gap: 2px; }
+    .logo-wordmark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; font-weight: 600;
+      letter-spacing: 0.35em; color: var(--gold); text-transform: uppercase;
+    }
+    .logo-wordmark sup { font-size: 0.48rem; vertical-align: super; letter-spacing: 0; }
+
+    .nav-cta {
+      background: var(--gold); color: var(--obsidian);
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 0.65rem 1.6rem; text-decoration: none; transition: all 0.25s;
+    }
+    .nav-cta:hover { background: var(--gold-light); }
+
+    /* ── HERO ── */
+    .hero {
+      height: 100vh; min-height: 680px;
+      position: relative; display: flex; align-items: flex-end; overflow: hidden;
+    }
+    .hero-img { position: absolute; inset: 0; }
+    .hero-img img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
+      filter: brightness(0.42) saturate(0.8);
+      transition: transform 0.1s linear;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to right, rgba(8,8,8,0.9) 0%, rgba(8,8,8,0.4) 55%, transparent 100%),
+        linear-gradient(to top, rgba(8,8,8,0.95) 0%, transparent 55%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 8% 8rem; max-width: 680px;
+      animation: heroIn 1s ease both;
+    }
+    @keyframes heroIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--gold); }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.8rem, 8vw, 7rem);
+      font-weight: 300; line-height: 1; letter-spacing: 0.01em;
+      color: var(--white); margin-bottom: 1.5rem;
+    }
+    .hero-title strong { font-weight: 700; display: block; color: var(--gold); font-style: italic; }
+    .hero-sub {
+      font-size: 0.88rem; font-weight: 300; line-height: 1.95;
+      color: rgba(250,248,244,0.62); max-width: 420px; margin-bottom: 3rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* Floating glass badges */
+    .hero-badge { position: absolute; z-index: 3; }
+    .hero-badge-1 { right: 8%; top: 28%; animation: badgeFloat 5s ease-in-out infinite; }
+    .hero-badge-2 { right: 14%; top: 54%; animation: badgeFloat 5s 1.8s ease-in-out infinite; }
+    @keyframes badgeFloat {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .glass-badge {
+      background: rgba(8,8,8,0.65); backdrop-filter: blur(14px);
+      border: 1px solid rgba(201,168,76,0.28); padding: 1.1rem 1.5rem; min-width: 150px;
+    }
+    .glass-badge .num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--gold); line-height: 1; }
+    .glass-badge .lbl { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray-light); margin-top: 0.25rem; }
+
+    /* Buttons */
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      background: var(--gold); color: var(--obsidian);
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 1rem 2.2rem; text-decoration: none; transition: all 0.3s;
+      position: relative; overflow: hidden; border: none; cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .btn-gold::after {
+      content: ''; position: absolute; top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+      transition: left 0.5s;
+    }
+    .btn-gold:hover::after { left: 100%; }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 14px 40px rgba(201,168,76,0.28); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      border: 1px solid rgba(201,168,76,0.38); color: var(--gold);
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 1rem 2.2rem; text-decoration: none; transition: all 0.3s;
+    }
+    .btn-ghost:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); transform: translateY(-2px); }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap { background: var(--gold); overflow: hidden; padding: 0.85rem 0; white-space: nowrap; }
+    .marquee-track { display: inline-block; animation: marquee 22s linear infinite; }
+    .marquee-track span { font-size: 0.63rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--obsidian); padding: 0 2rem; }
+    .marquee-track .dot { color: rgba(8,8,8,0.35); padding: 0 0.3rem; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── SECTIONS ── */
+    section { padding: 7rem 6%; }
+    .eyebrow {
+      display: flex; align-items: center; gap: 0.8rem;
+      font-size: 0.6rem; font-weight: 700; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem;
+    }
+    .eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+    .sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+      font-weight: 300; line-height: 1.1;
+    }
+    .sec-title em { font-style: italic; color: var(--gold); }
+    .sec-title strong { font-weight: 700; }
+
+    /* ── HAIR COLLECTION ── */
+    .hair-sec { background: var(--obsidian-mid); }
+    .hair-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 2px; margin-top: 3.5rem;
+      background: rgba(201,168,76,0.07);
+    }
+    .hair-card { position: relative; overflow: hidden; cursor: pointer; background: var(--obsidian); }
+    .hair-card:hover .hc-img { transform: scale(1.06); filter: brightness(0.45) saturate(0.75); }
+    .hair-card:hover .hc-cta { opacity: 1; transform: translateY(0); }
+    .hc-img {
+      width: 100%; height: 440px;
+      object-fit: cover; object-position: center top;
+      transition: transform 0.6s ease, filter 0.4s;
+      filter: brightness(0.72) saturate(0.85);
+      display: block;
+    }
+    .hair-card.featured .hc-img { height: 580px; }
+    .hc-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0.15) 55%, transparent 100%);
+    }
+    .hc-watermark {
+      position: absolute; top: 14px; right: 14px;
+      font-family: 'Cormorant Garamond', serif; font-size: 0.6rem; font-weight: 600;
+      letter-spacing: 0.25em; color: rgba(201,168,76,0.38); text-transform: uppercase;
+    }
+    .hc-badge {
+      position: absolute; top: 14px; left: 14px;
+      background: var(--gold); color: var(--obsidian);
+      font-size: 0.52rem; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; padding: 0.28rem 0.7rem;
+    }
+    .hc-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.8rem 2rem; }
+    .hc-name {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.6rem;
+      font-weight: 600; color: var(--white); margin-bottom: 0.25rem;
+    }
+    .hc-sub { font-size: 0.65rem; color: var(--gray-light); letter-spacing: 0.12em; text-transform: uppercase; }
+    .hc-cta {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      margin-top: 0.9rem; font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); text-decoration: none;
+      opacity: 0; transform: translateY(10px); transition: all 0.35s;
+    }
+
+    /* ── COSMETICS ── */
+    .cosm-sec { background: var(--obsidian); }
+    .cosm-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 3.5rem; gap: 1.5rem; flex-wrap: wrap; }
+    .cosm-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2px; background: rgba(201,168,76,0.06);
+    }
+    .cosm-card {
+      background: var(--obsidian-mid);
+      position: relative; overflow: hidden; cursor: pointer;
+    }
+    .cosm-card:hover .cc-img { transform: scale(1.07); filter: brightness(0.45); }
+    .cosm-card:hover .cc-cta { opacity: 1; transform: translateY(0); }
+    .cc-img {
+      width: 100%; height: 300px; object-fit: cover;
+      transition: transform 0.55s ease, filter 0.35s;
+      filter: brightness(0.78) saturate(0.82); display: block;
+    }
+    .cc-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,0.93) 0%, transparent 55%);
+    }
+    .cc-body { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.4rem 1.5rem; }
+    .cc-name { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 0.2rem; }
+    .cc-sub { font-size: 0.6rem; color: var(--gray-light); letter-spacing: 0.12em; text-transform: uppercase; }
+    .cc-cta {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      margin-top: 0.7rem; font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); opacity: 0; transform: translateY(6px); transition: all 0.3s;
+    }
+
+    /* ── EDITORIAL ── */
+    .editorial {
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 620px; background: var(--obsidian-mid);
+    }
+    .ed-img-wrap { position: relative; overflow: hidden; }
+    .ed-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center top;
+      filter: brightness(0.62) saturate(0.85); transition: transform 0.8s ease;
+    }
+    .ed-img-wrap:hover img { transform: scale(1.04); }
+    .ed-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent 60%, rgba(16,16,16,0.7));
+    }
+    .ed-content {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 5rem 6%; position: relative;
+    }
+    .ed-content::before {
+      content: '"'; position: absolute; top: 1rem; left: 4%;
+      font-family: 'Cormorant Garamond', serif; font-size: 16rem;
+      color: rgba(201,168,76,0.03); line-height: 1; pointer-events: none;
+    }
+    .ed-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 3vw, 2.4rem); font-style: italic;
+      font-weight: 300; line-height: 1.45; color: var(--white); margin-bottom: 2.2rem;
+    }
+    .ed-quote em { color: var(--gold); font-style: normal; font-weight: 600; }
+    .ed-points { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2.5rem; }
+    .ed-point {
+      display: flex; align-items: center; gap: 1rem;
+      font-size: 0.8rem; color: var(--gray-light);
+    }
+    .ed-point::before { content: ''; width: 20px; height: 1px; background: var(--gold); flex-shrink: 0; }
+
+    /* ── GALLERY STRIP ── */
+    .gallery-strip {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 3px; background: rgba(201,168,76,0.06);
+    }
+    .gal-item { position: relative; overflow: hidden; aspect-ratio: 3/4; cursor: pointer; }
+    .gal-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.65) saturate(0.8);
+      transition: transform 0.5s ease, filter 0.4s;
+    }
+    .gal-item:hover img { transform: scale(1.09); filter: brightness(0.9) saturate(1.05); }
+    .gal-lbl {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 1rem;
+      background: linear-gradient(to top, rgba(8,8,8,0.9), transparent);
+      font-size: 0.6rem; font-weight: 700; letter-spacing: 0.15em;
+      color: var(--gold); text-transform: uppercase;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .gal-item:hover .gal-lbl { opacity: 1; }
+
+    /* ── TRUST ── */
+    .trust-sec { background: var(--obsidian); border-top: 1px solid rgba(201,168,76,0.07); padding: 5.5rem 6%; }
+    .trust-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px; margin-top: 3rem; background: rgba(201,168,76,0.06);
+    }
+    .trust-card {
+      background: var(--obsidian); padding: 3rem 2.5rem; text-align: center;
+      position: relative; overflow: hidden; transition: background 0.3s;
+    }
+    .trust-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform: scaleX(0); transition: transform 0.4s;
+    }
+    .trust-card:hover { background: rgba(201,168,76,0.03); }
+    .trust-card:hover::after { transform: scaleX(1); }
+    .trust-icon { font-size: 2.4rem; margin-bottom: 1.2rem; display: block; }
+    .trust-title { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 700; color: var(--gold); margin-bottom: 0.6rem; }
+    .trust-desc { font-size: 0.78rem; color: var(--gray); line-height: 1.8; }
+
+    /* ── CONTACT ── */
+    .contact-sec { background: var(--obsidian-mid); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-top: 3.5rem; }
+    .contact-visual { position: relative; overflow: hidden; min-height: 520px; }
+    .contact-visual img { width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: brightness(0.55) saturate(0.8); }
+    .cv-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,0.85) 0%, transparent 55%);
+    }
+    .cv-text { position: absolute; bottom: 2rem; left: 2rem; right: 2rem; }
+    .cv-quote { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-style: italic; color: var(--white); line-height: 1.4; }
+    .cv-quote em { color: var(--gold); }
+
+    .ci-wrap { display: flex; flex-direction: column; justify-content: center; }
+    .ci-detail { display: flex; align-items: center; gap: 1.2rem; padding: 1.3rem 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .ci-icon { width: 48px; height: 48px; background: rgba(201,168,76,0.07); border: 1px solid rgba(201,168,76,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .ci-label { font-size: 0.56rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.2rem; }
+    .ci-value { font-size: 0.9rem; color: var(--white); text-decoration: none; transition: color 0.2s; }
+    .ci-value:hover { color: var(--gold); }
+
+    .newsletter-box { margin-top: 2.5rem; background: rgba(201,168,76,0.04); border: 1px solid rgba(201,168,76,0.12); padding: 2rem; }
+    .newsletter-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 0.4rem; }
+    .newsletter-box h3 em { color: var(--gold); font-style: normal; }
+    .newsletter-box p { font-size: 0.76rem; color: var(--gray); line-height: 1.7; margin-bottom: 1.2rem; }
+    .email-row { display: flex; }
+    .email-row input {
+      flex: 1; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09); border-right: none;
+      color: var(--white); font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem; padding: 0.85rem 1rem; outline: none; transition: border-color 0.2s;
+    }
+    .email-row input:focus { border-color: rgba(201,168,76,0.45); }
+    .email-row input::placeholder { color: var(--gray); }
+
+    /* ── FOOTER ── */
+    footer { background: #050505; border-top: 1px solid rgba(201,168,76,0.1); padding: 4rem 6% 2rem; }
+    .footer-top {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem; padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04); margin-bottom: 2rem;
+    }
+    .footer-logo-line { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.2rem; }
+    .footer-tagline { font-size: 0.58rem; color: var(--gray); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 1rem; }
+    .footer-desc { font-size: 0.77rem; color: var(--gray); line-height: 1.8; max-width: 270px; }
+    .social-row { display: flex; gap: 0.7rem; margin-top: 1.5rem; }
+    .social-btn {
+      width: 40px; height: 40px; border: 1px solid rgba(201,168,76,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; text-decoration: none; color: var(--gray-light); transition: all 0.25s;
+    }
+    .social-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.06); }
+    .footer-heading { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 0.7rem; }
+    .footer-links a { font-size: 0.78rem; color: var(--gray); text-decoration: none; transition: color 0.2s; display: inline-flex; align-items: center; gap: 0.4rem; }
+    .footer-links a::before { content: '›'; color: var(--gold); }
+    .footer-links a:hover { color: var(--white); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-copy { font-size: 0.68rem; color: rgba(119,119,119,0.45); letter-spacing: 0.1em; }
+    .footer-tm { font-family: 'Cormorant Garamond', serif; font-size: 0.88rem; color: rgba(201,168,76,0.45); font-style: italic; }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .cosm-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-strip { grid-template-columns: repeat(3, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+    @media (max-width: 768px) {
+      .hair-grid { grid-template-columns: 1fr; }
+      .hair-card.featured .hc-img, .hc-img { height: 360px; }
+      .editorial { grid-template-columns: 1fr; }
+      .ed-img-wrap { min-height: 340px; }
+      .trust-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      nav .nav-menu { display: none; }
+      .hero-badge { display: none; }
+      .gallery-strip { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 500px) {
+      .cosm-grid { grid-template-columns: 1fr; }
+      .email-row { flex-direction: column; }
+      .hero-btns, .ed-btns { flex-direction: column; }
+      .btn-gold, .btn-ghost { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ANNOUNCE -->
+<div class="announce-bar">
+  ✦ Contact us: <a href="tel:0544177607">0544177607</a> &nbsp;|&nbsp; <a href="tel:0507470042">0507470042</a> &nbsp;✦ Fast Delivery &nbsp;✦ Premium Quality ✦
+</div>
+
+<!-- NAV -->
+<nav>
+  <ul class="nav-menu">
+    <li><a href="#hair">Human Hair</a></li>
+    <li><a href="#cosmetics">Cosmetics</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#" class="logo-wrap">
+    <svg width="44" height="32" viewBox="0 0 44 32" fill="none">
+      <path d="M2 28L7 8L16 20L22 2L28 20L37 8L42 28H2Z" stroke="#c9a84c" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+      <circle cx="2" cy="8" r="2" fill="#c9a84c"/>
+      <circle cx="22" cy="2" r="2" fill="#c9a84c"/>
+      <circle cx="42" cy="8" r="2" fill="#c9a84c"/>
+      <rect x="2" y="28" width="40" height="2.5" rx="1" fill="rgba(201,168,76,0.45)"/>
+    </svg>
+    <div class="logo-wordmark">Crowlux<sup>™</sup></div>
+  </a>
+  <a href="#contact" class="nav-cta">Shop Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img">
+    <img id="hero-img" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1800&q=85&auto=format" alt="Crowlux luxury hair"/>
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-badge hero-badge-1">
+    <div class="glass-badge">
+      <div class="num">500+</div>
+      <div class="lbl">Happy Clients</div>
+    </div>
+  </div>
+  <div class="hero-badge hero-badge-2">
+    <div class="glass-badge">
+      <div class="num">24h</div>
+      <div class="lbl">Fast Delivery</div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Premium Hair & Beauty Depot</div>
+    <h1 class="hero-title">
+      Your Crown.
+      <strong>Your Confidence.</strong>
+    </h1>
+    <p class="hero-sub">Luxury human hair extensions and professional cosmetics — curated for women who refuse to compromise on excellence.</p>
+    <div class="hero-btns">
+      <a href="#hair" class="btn-gold">Shop The Collection</a>
+      <a href="#contact" class="btn-ghost">Reach Out →</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Brazilian Straight</span><span class="dot">✦</span><span>Deep Wave</span><span class="dot">✦</span><span>HD Frontals</span><span class="dot">✦</span><span>Hair Pomade</span><span class="dot">✦</span><span>Edge Control</span><span class="dot">✦</span><span>Crowlux™ Depot</span><span class="dot">✦</span><span>Fast Delivery</span><span class="dot">✦</span><span>Premium Quality</span><span class="dot">✦</span><span>Verified Trademark™</span><span class="dot">✦</span>
+    <span>Brazilian Straight</span><span class="dot">✦</span><span>Deep Wave</span><span class="dot">✦</span><span>HD Frontals</span><span class="dot">✦</span><span>Hair Pomade</span><span class="dot">✦</span><span>Edge Control</span><span class="dot">✦</span><span>Crowlux™ Depot</span><span class="dot">✦</span><span>Fast Delivery</span><span class="dot">✦</span><span>Premium Quality</span><span class="dot">✦</span><span>Verified Trademark™</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- HAIR COLLECTION -->
+<section class="hair-sec reveal" id="hair">
+  <div class="eyebrow">Human Hair Collection</div>
+  <h2 class="sec-title">Crowlux™ <em>Signature</em> Hair</h2>
+  <div class="hair-grid">
+    <!-- Brazilian Straight (featured) -->
+    <div class="hair-card featured">
+      <img class="hc-img" src="https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=900&q=80&auto=format" alt="Brazilian Straight Hair"/>
+      <div class="hc-overlay"></div>
+      <div class="hc-watermark">Crowlux™</div>
+      <div class="hc-badge">Best Seller</div>
+      <div class="hc-info">
+        <div class="hc-name">Brazilian Straight</div>
+        <div class="hc-sub">100% Virgin Hair · 10"–30" Available</div>
+        <a href="tel:0544177607" class="hc-cta">Inquire Now →</a>
+      </div>
+    </div>
+    <!-- Deep Wave -->
+    <div class="hair-card">
+      <img class="hc-img" src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=700&q=80&auto=format" alt="Deep Wave Hair"/>
+      <div class="hc-overlay"></div>
+      <div class="hc-watermark">Crowlux™</div>
+      <div class="hc-badge" style="background:#6b3fa0;">New In</div>
+      <div class="hc-info">
+        <div class="hc-name">Deep Wave</div>
+        <div class="hc-sub">Premium Grade · Bouncy & Lush</div>
+        <a href="tel:0544177607" class="hc-cta">Inquire Now →</a>
+      </div>
+    </div>
+    <!-- HD Frontals -->
+    <div class="hair-card">
+      <img class="hc-img" src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=700&q=80&auto=format" alt="HD Frontals"/>
+      <div class="hc-overlay"></div>
+      <div class="hc-watermark">Crowlux™</div>
+      <div class="hc-badge" style="background:linear-gradient(90deg,#c9a84c,#6b3fa0);">Premium</div>
+      <div class="hc-info">
+        <div class="hc-name">HD Frontals</div>
+        <div class="hc-sub">13×4 & 13×6 · Invisible Knots</div>
+        <a href="tel:0544177607" class="hc-cta">Inquire Now →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COSMETICS -->
+<section class="cosm-sec reveal" id="cosmetics">
+  <div class="cosm-header">
+    <div>
+      <div class="eyebrow">Cosmetic Depot</div>
+      <h2 class="sec-title">Crowlux™ <em>Pro</em> Products</h2>
+    </div>
+    <a href="tel:0544177607" class="btn-ghost">Order Now →</a>
+  </div>
+  <div class="cosm-grid">
+    <div class="cosm-card">
+      <img class="cc-img" src="https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?w=600&q=80&auto=format" alt="Hair Pomade"/>
+      <div class="cc-overlay"></div>
+      <div class="cc-body">
+        <div class="cc-name">Hair Pomade</div>
+        <div class="cc-sub">Crowlux™ Pro Formula</div>
+        <div class="cc-cta">Inquire →</div>
+      </div>
+    </div>
+    <div class="cosm-card">
+      <img class="cc-img" src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&q=80&auto=format" alt="Hold Spray"/>
+      <div class="cc-overlay"></div>
+      <div class="cc-body">
+        <div class="cc-name">Hold Spray</div>
+        <div class="cc-sub">Max Strength Formula</div>
+        <div class="cc-cta">Inquire →</div>
+      </div>
+    </div>
+    <div class="cosm-card">
+      <img class="cc-img" src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600&q=80&auto=format" alt="Edge Control"/>
+      <div class="cc-overlay"></div>
+      <div class="cc-body">
+        <div class="cc-name">Edge Control</div>
+        <div class="cc-sub">24hr Sleek & Lay</div>
+        <div class="cc-cta">Inquire →</div>
+      </div>
+    </div>
+    <div class="cosm-card">
+      <img class="cc-img" src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80&auto=format" alt="Shine Serum"/>
+      <div class="cc-overlay"></div>
+      <div class="cc-body">
+        <div class="cc-name">Shine Serum</div>
+        <div class="cc-sub">Heat Protection + Gloss</div>
+        <div class="cc-cta">Inquire →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDITORIAL SPLIT -->
+<div class="editorial reveal">
+  <div class="ed-img-wrap">
+    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&q=80&auto=format" alt="Crowlux luxury depot"/>
+    <div class="ed-img-overlay"></div>
+  </div>
+  <div class="ed-content">
+    <div class="eyebrow">The Depot Advantage</div>
+    <p class="ed-quote">We don't just sell hair — we supply <em>confidence</em> in bulk.</p>
+    <div class="ed-points">
+      <div class="ed-point">Ready stock — order today, receive today</div>
+      <div class="ed-point">Wholesale & bulk pricing available</div>
+      <div class="ed-point">Every product verified and quality-checked</div>
+      <div class="ed-point">Crowlux™ trademark — guaranteed authentic</div>
+    </div>
+    <div class="ed-btns" style="display:flex; gap:1rem; flex-wrap:wrap;">
+      <a href="tel:0544177607" class="btn-gold">📞 Order Now</a>
+      <a href="https://wa.me/233544177607" class="btn-ghost" target="_blank">WhatsApp →</a>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY STRIP -->
+<div class="gallery-strip reveal" id="gallery">
+  <div class="gal-item">
+    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=75&auto=format" alt="Hair glam"/>
+    <div class="gal-lbl">Hair Glam</div>
+  </div>
+  <div class="gal-item">
+    <img src="https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=400&q=75&auto=format" alt="Brazilian"/>
+    <div class="gal-lbl">Brazilian</div>
+  </div>
+  <div class="gal-item">
+    <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=400&q=75&auto=format" alt="Frontals"/>
+    <div class="gal-lbl">HD Frontals</div>
+  </div>
+  <div class="gal-item">
+    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&q=75&auto=format" alt="Cosmetics"/>
+    <div class="gal-lbl">Cosmetics</div>
+  </div>
+  <div class="gal-item">
+    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=400&q=75&auto=format" alt="Luxury"/>
+    <div class="gal-lbl">The Luxe Life</div>
+  </div>
+</div>
+
+<!-- TRUST -->
+<section class="trust-sec reveal">
+  <div style="text-align:center;">
+    <div class="eyebrow" style="justify-content:center;">Why Crowlux™</div>
+    <h2 class="sec-title">The Crowlux™ <em>Promise</em></h2>
+  </div>
+  <div class="trust-grid">
+    <div class="trust-card">
+      <span class="trust-icon">🚀</span>
+      <div class="trust-title">Fast Delivery</div>
+      <p class="trust-desc">Same-day processing and dispatch. Because your crown can't wait and neither do we.</p>
+    </div>
+    <div class="trust-card">
+      <span class="trust-icon">💎</span>
+      <div class="trust-title">Premium Quality</div>
+      <p class="trust-desc">Every bundle, frontal, and product is sourced and tested to the highest standard.</p>
+    </div>
+    <div class="trust-card">
+      <span class="trust-icon">™</span>
+      <div class="trust-title">Verified Trademark</div>
+      <p class="trust-desc">Crowlux™ is a registered trademark. You're buying authentic — never a knockoff.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sec reveal" id="contact">
+  <div class="eyebrow">Get In Touch</div>
+  <h2 class="sec-title"><em>Reach Out</em> to Us</h2>
+  <div class="contact-grid">
+    <div class="contact-visual">
+      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80&auto=format" alt="Contact Crowlux"/>
+      <div class="cv-overlay"></div>
+      <div class="cv-text">
+        <div class="cv-quote">Your beauty journey starts with a single <em>call.</em></div>
+      </div>
+    </div>
+    <div class="ci-wrap">
+      <div class="ci-detail">
+        <div class="ci-icon">📞</div>
+        <div><div class="ci-label">Phone Line 1</div><a href="tel:0544177607" class="ci-value">0544177607</a></div>
+      </div>
+      <div class="ci-detail">
+        <div class="ci-icon">📱</div>
+        <div><div class="ci-label">Phone Line 2</div><a href="tel:0507470042" class="ci-value">0507470042</a></div>
+      </div>
+      <div class="ci-detail">
+        <div class="ci-icon">✉️</div>
+        <div><div class="ci-label">Email</div><a href="mailto:faridaamankwaa100@gmail.com" class="ci-value">faridaamankwaa100@gmail.com</a></div>
+      </div>
+      <div class="ci-detail">
+        <div class="ci-icon">💬</div>
+        <div><div class="ci-label">WhatsApp</div><a href="https://wa.me/233544177607" class="ci-value" target="_blank">Chat on WhatsApp →</a></div>
+      </div>
+      <div style="display:flex; gap:1rem; margin-top:2rem; flex-wrap:wrap;">
+        <a href="tel:0544177607" class="btn-gold">📞 Call Now</a>
+        <a href="https://wa.me/233544177607" class="btn-ghost" target="_blank">💬 WhatsApp</a>
+      </div>
+      <div class="newsletter-box">
+        <h3>Join the <em>Luxe Club</em></h3>
+        <p>First access to new arrivals, deals, and beauty tips from Crowlux™.</p>
+        <div class="email-row">
+          <input type="email" placeholder="your@email.com"/>
+          <button class="btn-gold">Join →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo-line">Crowlux™</div>
+      <div class="footer-tagline">Hair & Cosmetic Depot</div>
+      <p class="footer-desc">Your premier destination for luxury human hair and professional cosmetics. Quality that speaks. Confidence that lasts.</p>
+      <div class="social-row">
+        <a href="#" class="social-btn">📸</a>
+        <a href="https://wa.me/233544177607" class="social-btn" target="_blank">💬</a>
+        <a href="#" class="social-btn">📘</a>
+        <a href="mailto:faridaamankwaa100@gmail.com" class="social-btn">✉️</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#hair">Human Hair</a></li>
+        <li><a href="#cosmetics">Cosmetics</a></li>
+        <li><a href="#hair">Best Sellers</a></li>
+        <li><a href="#contact">Bulk Orders</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Collections</div>
+      <ul class="footer-links">
+        <li><a href="#hair">Brazilian Straight</a></li>
+        <li><a href="#hair">Deep Wave</a></li>
+        <li><a href="#hair">HD Frontals</a></li>
+        <li><a href="#cosmetics">Pomade & Sprays</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Contact</div>
+      <ul class="footer-links">
+        <li><a href="tel:0544177607">0544177607</a></li>
+        <li><a href="tel:0507470042">0507470042</a></li>
+        <li><a href="mailto:faridaamankwaa100@gmail.com">Email Us</a></li>
+        <li><a href="https://wa.me/233544177607">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Crowlux Hair and Cosmetic Depot. All rights reserved.</div>
+    <div class="footer-tm">Crowlux™ — Premium. Authentic. Yours.</div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => obs.observe(r));
+
+  // Hero parallax
+  window.addEventListener('scroll', () => {
+    const img = document.getElementById('hero-img');
+    if (img) img.style.transform = `translateY(${window.scrollY * 0.22}px)`;
+  }, { passive: true });
+</script>
+</body>
+</html>
